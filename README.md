@@ -13,6 +13,8 @@ I will continue to update this repository, adding more "apps" as I experiment mo
 - wireframe_cube
 - normal_cube
 
+- cube_stuff
+
 ## Building
 This project(s) currently only uses the libraries GLFW, and GLM.
 
