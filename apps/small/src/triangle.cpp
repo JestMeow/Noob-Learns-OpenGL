@@ -2,10 +2,9 @@
 #include <vector>
 #include <string>
 
-
-// #define GLFW_INCLUDE_NONE
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
+
 
 const std::string vertex_shader_source = "#version 330 core\n"
     "layout (location = 0) in vec3 aPos;\n"
@@ -14,6 +13,7 @@ const std::string vertex_shader_source = "#version 330 core\n"
     "   gl_Position = vec4(aPos.x, aPos.y, aPos.z, 1.0);\n"
     "}";
 
+
 const std::string fragment_shader_source = "#version 330 core\n"
     "out vec4 FragColor;\n"
     "void main()\n"
@@ -21,9 +21,11 @@ const std::string fragment_shader_source = "#version 330 core\n"
     "   FragColor = vec4(0.0f, 1.0f, 0.0f, 1.0f);\n"
     "}\n";
 
+
 void framebuffer_size_callback(GLFWwindow* window, int width, int height) {
     glViewport(0, 0, width, height);
 }
+
 
 void process_input(GLFWwindow* window) {
     if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS) {
@@ -33,7 +35,6 @@ void process_input(GLFWwindow* window) {
 
 
 int main() {
-    // std::cout << "Works!" << "\n";
     glfwInit();
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
@@ -170,6 +171,4 @@ int main() {
     std::cout << "Done" << "\n";
     return 0;
 }
-
-
 

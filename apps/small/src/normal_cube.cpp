@@ -2,8 +2,6 @@
 #include <vector>
 #include <string>
 
-
-// #define GLFW_INCLUDE_NONE
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 
@@ -12,17 +10,6 @@
 #include <glm/gtc/type_ptr.hpp>
 
 
-/*
-const std::string vertex_shader_source = "#version 330 core\n"
-    "layout (location = 0) in vec3 Position;\n"
-    "uniform mat4 model;\n"
-    "uniform mat4 view;\n"
-    "uniform mat4 projection;\n"
-    "void main()\n"
-    "{\n"
-    "   gl_Position = projection * view * model * vec4(Position, 1.0);\n"
-   "}";
-*/ 
 const std::string vertex_shader_source = "#version 330 core\n"
     "layout (location = 0) in vec3 aPos;\n"
     "layout (location = 1) in vec3 aNormal;\n"
@@ -35,17 +22,11 @@ const std::string vertex_shader_source = "#version 330 core\n"
     "   Normal = normal_matrix * aNormal;\n"
     "   gl_Position = projection * model * vec4(aPos, 1.0);\n"
     "}";
-/*
+
+
 const std::string fragment_shader_source = "#version 330 core\n"
     "out vec4 FragColor;\n"
-    "void main()\n"
-    "{\n"
-    "   FragColor = vec4(0.0f, 1.0f, 0.0f, 1.0f);\n"
-    "}\n";
-*/
-const std::string fragment_shader_source = "#version 330 core\n"
-    "out vec4 FragColor;\n"
-    "in vec3 Normal;\n" // This must match the 'out vec3 Normal' from your vertex shader!
+    "in vec3 Normal;\n"
     "void main()\n"
     "{\n"
     "   // Map normal coordinates from [-1, 1] to [0, 1] for visual colors\n"
@@ -209,7 +190,6 @@ public:
 
 
 int main() {
-    // std::cout << "Works!" << "\n";
     glfwInit();
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
@@ -235,8 +215,6 @@ int main() {
     }
 
     glViewport(0, 0, width, height);
-
-    //glfwSetWindowAspectRatio(window, 1, 1);
 
     glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
 
@@ -308,13 +286,13 @@ int main() {
     // Generate Vertex array and Buffer
     glGenVertexArrays(1, &VAO);
     glGenBuffers(1, &VBO);
-        // glGenBuffers(1, &EBO);
 
     // Bind vertex array first
     glBindVertexArray(VAO);
+
     // Bind Buffer
     glBindBuffer(GL_ARRAY_BUFFER, VBO);
-        // glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
+
     // Set vertex buffer(s)
     const auto buffer_size = static_cast<GLsizeiptr>(gpu_vertices.size() * sizeof(Vertex));
     glBufferData(
@@ -323,10 +301,6 @@ int main() {
             gpu_vertices.data(),
             GL_STATIC_DRAW
        );
-    /*  
-    const auto EBO_SIZE = static_cast<GLsizeiptr>(indices.size() * sizeof(unsigned int));
-    glBufferData(GL_ELEMENT_ARRAY_BUFFER, EBO_SIZE, indices.data(), GL_STATIC_DRAW);
-    */    
 
     //configure vertex attribute
     glVertexAttribPointer(
@@ -351,13 +325,7 @@ int main() {
     // Bind buffer and vertex array
     glBindBuffer(GL_ARRAY_BUFFER, 0);
     glBindVertexArray(0);
-
-        // glBindBuffer(GL_ELEMENT_ARRAY_BUFFER, EBO);
-    
-    
-    // Set Polygon Mode so we have Wireframe view.
-        // glPolygonMode(GL_FRONT_AND_BACK, GL_LINE);
-    
+   
     // Set Polygon Mode so we have solid colors.
     glPolygonMode(GL_FRONT_AND_BACK, GL_FILL);
     
@@ -425,10 +393,7 @@ int main() {
 
         glBindVertexArray(VAO);
 
-        //glDrawElements(GL_TRIANGLES, indices.size(), GL_UNSIGNED_INT, 0);
         glDrawArrays(GL_TRIANGLES, 0, gpu_vertices.size());
-        
-        //glDrawArrays(GL_TRIANGLES, 0, 3);
 
         glfwSwapBuffers(window);
         glfwPollEvents();
@@ -437,7 +402,6 @@ int main() {
     // Some optional stuff
     glDeleteVertexArrays(1, &VAO);
     glDeleteBuffers(1, &VBO);
-        // glDeleteBuffers(1, &EBO);
     glDeleteProgram(shader_program);
 
     // Termintate
@@ -445,6 +409,4 @@ int main() {
     std::cout << "Done" << "\n";
     return 0;
 }
-
-
 

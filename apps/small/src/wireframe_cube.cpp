@@ -2,8 +2,6 @@
 #include <vector>
 #include <string>
 
-
-// #define GLFW_INCLUDE_NONE
 #include <glad/glad.h>
 #include <GLFW/glfw3.h>
 
@@ -12,17 +10,6 @@
 #include <glm/gtc/type_ptr.hpp>
 
 
-/*
-const std::string vertex_shader_source = "#version 330 core\n"
-    "layout (location = 0) in vec3 Position;\n"
-    "uniform mat4 model;\n"
-    "uniform mat4 view;\n"
-    "uniform mat4 projection;\n"
-    "void main()\n"
-    "{\n"
-    "   gl_Position = projection * view * model * vec4(Position, 1.0);\n"
-   "}";
-*/ 
 const std::string vertex_shader_source = "#version 330 core\n"
     "layout (location = 0) in vec3 Position;\n"
     "uniform mat4 model;\n"
@@ -32,12 +19,14 @@ const std::string vertex_shader_source = "#version 330 core\n"
     "   gl_Position = projection * model * vec4(Position, 1.0);\n"
     "}";
 
+
 const std::string fragment_shader_source = "#version 330 core\n"
     "out vec4 FragColor;\n"
     "void main()\n"
     "{\n"
     "   FragColor = vec4(0.0f, 1.0f, 0.0f, 1.0f);\n"
     "}\n";
+
 
 void framebuffer_size_callback(GLFWwindow* window, int width, int height) {
     int vp_width = width;
@@ -49,9 +38,9 @@ void framebuffer_size_callback(GLFWwindow* window, int width, int height) {
         vp_width = height;
     }
 
-
     glViewport((width - vp_width) / 2, (height - vp_height) / 2, vp_width, vp_height);
 }
+
 
 void process_input(GLFWwindow* window) {
     if (glfwGetKey(window, GLFW_KEY_ESCAPE) == GLFW_PRESS) {
@@ -61,7 +50,6 @@ void process_input(GLFWwindow* window) {
 
 
 int main() {
-    // std::cout << "Works!" << "\n";
     glfwInit();
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 3);
@@ -87,8 +75,6 @@ int main() {
     }
 
     glViewport(0, 0, width, height);
-
-    //glfwSetWindowAspectRatio(window, 1, 1);
 
     glfwSetFramebufferSizeCallback(window, framebuffer_size_callback);
 
@@ -273,15 +259,10 @@ int main() {
             glm::value_ptr(projection)
         );
 
-
-
         glBindVertexArray(VAO);
 
         glDrawElements(GL_TRIANGLES, indices.size(), GL_UNSIGNED_INT, 0);
-
         
-        //glDrawArrays(GL_TRIANGLES, 0, 3);
-
         glfwSwapBuffers(window);
         glfwPollEvents();
     }
@@ -297,6 +278,4 @@ int main() {
     std::cout << "Done" << "\n";
     return 0;
 }
-
-
 

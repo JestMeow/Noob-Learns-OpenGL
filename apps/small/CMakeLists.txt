@@ -39,11 +39,7 @@ target_include_directories(glad PUBLIC
 
 set(GLM_ROOT "" CACHE PATH "Path to glm")
 
-add_library(glm STATIC IMPORTED)
-
-set_target_properties(glm PROPERTIES
-    IMPORTED_LOCATION ${GLM_ROOT}/build/glm/libglm.a
-)
+add_library(glm INTERFACE)
 
 target_include_directories(glm INTERFACE
     ${GLM_ROOT}
